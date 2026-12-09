@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { portfolio } from "@/content/services";
+import { servicesCopy } from "@/content/services";
+import { dictionaries } from "@/content/dictionaries";
+import type { Locale } from "@/i18n/config";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 
@@ -11,20 +13,23 @@ import { Stagger, StaggerItem } from "@/components/ui/reveal";
  * Entries with `image: null` render an editorial placeholder, so the section
  * is presentable before real case studies are added.
  */
-export function PortfolioSection() {
+export function PortfolioSection({ locale }: { locale: Locale }) {
+  const portfolio = servicesCopy[locale].portfolio;
+  const t = dictionaries[locale].home;
+
   return (
     <section className="border-t border-white/[0.08] py-section" id="realisations">
       <div className="shell">
         <SectionHeading
-          eyebrow="Réalisations"
+          eyebrow={t.portfolioEyebrow}
           title={
             <>
-              Le travail parle.
+              {t.portfolioTitleA}
               <br />
-              <span className="text-outline">Le reste est décoratif.</span>
+              <span className="text-outline">{t.portfolioTitleB}</span>
             </>
           }
-          intro="Nos études de cas sont en cours de publication. Cette sélection est mise à jour au fil des projets livrés — revenez bientôt, ou demandez-nous une présentation directe."
+          intro={t.portfolioIntro}
         />
 
         <Stagger className="mt-12 grid gap-px bg-white/[0.08] sm:grid-cols-2" stagger={0.08}>
@@ -48,7 +53,7 @@ export function PortfolioSection() {
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="absolute bottom-3 left-4 font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted">
-                        Emplacement disponible
+                        {t.portfolioPlaceholder}
                       </span>
                     </div>
                   )}
@@ -73,7 +78,7 @@ export function PortfolioSection() {
         </Stagger>
 
         <p className="mt-8 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted">
-          ← Structure prête à être alimentée depuis{" "}
+          ← {t.portfolioHint}{" "}
           <code className="text-bone/60">src/content/services.ts</code>
         </p>
       </div>

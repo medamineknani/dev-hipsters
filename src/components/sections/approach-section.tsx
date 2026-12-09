@@ -1,9 +1,20 @@
 "use client";
 
-import { approach } from "@/content/services";
+import { servicesCopy } from "@/content/services";
+import { dictionaries } from "@/content/dictionaries";
+import type { Locale } from "@/i18n/config";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 
-export function ApproachSection({ compact = false }: { compact?: boolean }) {
+export function ApproachSection({
+  locale,
+  compact = false,
+}: {
+  locale: Locale;
+  compact?: boolean;
+}) {
+  const { approach } = servicesCopy[locale];
+  const t = dictionaries[locale].home;
+
   return (
     <section className="relative border-t border-white/[0.08] py-section" id="methode">
       <div className="shell">
@@ -11,16 +22,15 @@ export function ApproachSection({ compact = false }: { compact?: boolean }) {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="mb-6 flex items-center gap-3">
               <span className="h-1.5 w-1.5 bg-lime" aria-hidden />
-              <span className="eyebrow">Notre méthode</span>
+              <span className="eyebrow">{t.approachLabel}</span>
             </div>
             <h2 className="display text-display-md text-bone">
-              Quatre étapes.
+              {t.approachTitleA}
               <br />
-              <span className="text-outline">Zéro zone d'ombre.</span>
+              <span className="text-outline">{t.approachTitleB}</span>
             </h2>
             <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-bone-dim/70">
-              Un cadre de travail clair, du premier échange au suivi après livraison.
-              À chaque étape, vous savez où nous en sommes et ce que vous obtenez.
+              {t.approachIntro}
             </p>
           </div>
 
@@ -53,10 +63,7 @@ export function ApproachSection({ compact = false }: { compact?: boolean }) {
 
         {!compact && (
           <Reveal className="mt-14 flex flex-wrap items-center gap-4" delay={0.1}>
-            <p className="max-w-md text-[0.9rem] text-muted">
-              Vous avez un projet mais pas encore de brief ? C'est normal. C'est
-              précisément là que notre méthode commence.
-            </p>
+            <p className="max-w-md text-[0.9rem] text-muted">{t.approachOutro}</p>
           </Reveal>
         )}
       </div>

@@ -1,6 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import type { ContactInput } from "@/lib/contact-schema";
-import { site } from "@/content/site";
+import { site, siteCopy } from "@/content/site";
+import type { Locale } from "@/i18n/config";
 
 let cached: Transporter | null = null;
 
@@ -83,7 +84,8 @@ export function buildNotificationEmail(data: ContactInput) {
   return { html, text };
 }
 
-export function buildConfirmationEmail(data: ContactInput) {
+export function buildConfirmationEmail(data: ContactInput, locale: Locale = "fr") {
+  const copy = siteCopy[locale];
   const html = `<!doctype html>
 <html lang="fr"><body style="margin:0;background:#f5f4f0;padding:24px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#07080a">
@@ -100,7 +102,7 @@ export function buildConfirmationEmail(data: ContactInput) {
       </p>
       <div style="margin:26px 0 0;padding-top:22px;border-top:1px solid #23262a">
         <p style="margin:0;font:400 12px/1.7 Helvetica,Arial,sans-serif;color:#7a7d76">
-          Dev Hipsters — ${escapeHtml(site.address)}<br/>
+          Dev Hipsters — ${escapeHtml(copy.address)}<br/>
           <a href="mailto:${site.email}" style="color:#c9fa45;text-decoration:none">${site.email}</a> ·
           <a href="tel:${site.phoneHref}" style="color:#c9fa45;text-decoration:none">${site.phone}</a>
         </p>
@@ -117,19 +119,19 @@ Nous revenons vers vous sous 1 à 2 jours ouvrés avec une première lecture de 
 Pour toute urgence : ${site.phone}.
 
 Dev Hipsters
-${site.address}
+${copy.address}
 ${site.email}`;
 
   return { html, text };
 }
 
-export async function sendContactEmails(data: ContactInput) {
+export async function sendContactEmails(data: ContactInput, locale: Locale = "fr") {
   const transport = getTransport();
   const from = process.env.CONTACT_FROM_EMAIL ?? process.env.SMTP_USER!;
   const to = process.env.CONTACT_TO_EMAIL ?? site.email;
 
   const notification = buildNotificationEmail(data);
-  const confirmation = buildConfirmationEmail(data);
+  const confirmation = buildConfirmationEmail(data, locale);
 
   await transport.sendMail({
     from: `"Site Dev Hipsters" <${from}>`,

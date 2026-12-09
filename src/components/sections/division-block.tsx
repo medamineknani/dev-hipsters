@@ -6,16 +6,20 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ServiceDivision } from "@/content/services";
 import { cn } from "@/lib/cn";
+import { localePath, type Locale } from "@/i18n/config";
 import { LinesReveal, Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 
 /** Big alternating editorial block — one per business division. */
 export function DivisionBlock({
   division,
   index,
+  locale,
 }: {
   division: ServiceDivision;
   index: number;
+  locale: Locale;
 }) {
+  const href = localePath(locale, division.page);
   const reversed = index % 2 === 1;
   const reduce = useReducedMotion();
 
@@ -31,9 +35,9 @@ export function DivisionBlock({
           {/* Visual */}
           <Reveal className="relative" y={36}>
             <Link
-              href={division.href}
+              href={href}
               className="group relative block aspect-[4/3] overflow-hidden bg-ink-800 lg:aspect-[5/4]"
-              aria-label={`En savoir plus : ${division.title}`}
+              aria-label={division.title}
             >
               <Image
                 src={division.image}
@@ -96,9 +100,21 @@ export function DivisionBlock({
               </p>
             </Reveal>
 
+            {/*
+              Render every key service. An odd count would leave a hole in the
+              2-column grid, so the last item spans both columns when needed.
+            */}
             <Stagger className="mt-8 grid gap-x-8 gap-y-3 border-t border-white/[0.08] pt-6 sm:grid-cols-2">
-              {division.keyServices.slice(0, 7).map((service) => (
-                <StaggerItem key={service}>
+              {division.keyServices.map((service, si) => (
+                <StaggerItem
+                  key={service}
+                  className={
+                    division.keyServices.length % 2 === 1 &&
+                    si === division.keyServices.length - 1
+                      ? "sm:col-span-2"
+                      : undefined
+                  }
+                >
                   <span className="flex items-start gap-2.5 text-[0.86rem] leading-snug text-bone-dim/65">
                     <span
                       className="mt-[0.45rem] h-1 w-1 shrink-0 rotate-45 bg-lime/70"
@@ -112,11 +128,11 @@ export function DivisionBlock({
 
             <Reveal delay={0.15} className="mt-9 flex flex-wrap items-center gap-5">
               <Link
-                href={division.href}
+                href={href}
                 className="group inline-flex items-center gap-3 font-display text-[0.74rem] uppercase tracking-[0.16em] text-bone transition-colors hover:text-lime"
               >
                 <span className="relative">
-                  Découvrir l'expertise
+                  {locale === "fr" ? "Découvrir l'expertise" : "Explore this expertise"}
                   <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-lime transition-transform duration-500 ease-editorial group-hover:origin-left group-hover:scale-x-100" />
                 </span>
                 <ArrowUpRight

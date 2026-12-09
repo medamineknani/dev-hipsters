@@ -1,9 +1,14 @@
-import { site } from "@/content/site";
+import { site, siteCopy } from "@/content/site";
+import type { Locale } from "@/i18n/config";
+import { htmlLang, localePath } from "@/i18n/config";
 
-const sameAsPlaceholderNote =
-  "Comptes sociaux et profils à renseigner dans src/content/site.ts (socials).";
+const sameAsPlaceholderNote: Record<Locale, string> = {
+  fr: "Comptes sociaux et profils à renseigner dans src/content/site.ts (socials).",
+  en: "Social accounts and profiles to be filled in src/content/site.ts (socials).",
+};
 
-export function organizationSchema() {
+export function organizationSchema(locale: Locale = "fr") {
+  const copy = siteCopy[locale];
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -13,13 +18,13 @@ export function organizationSchema() {
     url: site.url,
     logo: `${site.url}/icon.svg`,
     image: `${site.url}/images/og.jpg`,
-    description: site.description,
+    description: copy.description,
     email: site.email,
     telephone: site.phone,
     founder: {
       "@type": "Person",
       name: site.managingDirector,
-      jobTitle: "Directeur associé",
+      jobTitle: locale === "fr" ? "Directeur associé" : "Managing Director",
     },
     address: {
       "@type": "PostalAddress",
@@ -29,18 +34,27 @@ export function organizationSchema() {
       addressCountry: site.country,
     },
     areaServed: [
-      { "@type": "Country", name: site.countryName },
+      { "@type": "Country", name: copy.countryName },
       { "@type": "City", name: "Sousse" },
       { "@type": "City", name: "Tunis" },
     ],
-    knowsAbout: [
-      "Développement web",
-      "Transformation digitale",
-      "E-commerce",
-      "Marketing digital",
-      "Production de contenu",
-      "Production vidéo",
-    ],
+    knowsAbout: (locale === "fr"
+      ? [
+          "Développement web",
+          "Transformation digitale",
+          "E-commerce",
+          "Marketing digital",
+          "Production de contenu",
+          "Production vidéo",
+        ]
+      : [
+          "Web development",
+          "Digital transformation",
+          "E-commerce",
+          "Digital marketing",
+          "Content production",
+          "Video production",
+        ]),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -48,11 +62,12 @@ export function organizationSchema() {
       email: site.email,
       availableLanguage: ["fr", "en", "ar"],
     },
-    disambiguatingDescription: sameAsPlaceholderNote,
+    disambiguatingDescription: sameAsPlaceholderNote[locale],
   };
 }
 
-export function localBusinessSchema() {
+export function localBusinessSchema(locale: Locale = "fr") {
+  const copy = siteCopy[locale];
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -62,7 +77,7 @@ export function localBusinessSchema() {
     telephone: site.phone,
     email: site.email,
     image: `${site.url}/images/og.jpg`,
-    description: site.shortDescription,
+    description: copy.shortDescription,
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -84,14 +99,14 @@ export function localBusinessSchema() {
   };
 }
 
-export function websiteSchema() {
+export function websiteSchema(locale: Locale = "fr") {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
     url: site.url,
     name: site.name,
-    inLanguage: "fr-TN",
+    inLanguage: htmlLang[locale],
     publisher: { "@id": `${site.url}/#organization` },
   };
 }
@@ -113,7 +128,9 @@ export function serviceSchema(input: {
   name: string;
   description: string;
   path: string;
+  locale?: Locale;
 }) {
+  const locale = input.locale ?? "fr";
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -121,10 +138,10 @@ export function serviceSchema(input: {
     description: input.description,
     url: `${site.url}${input.path}`,
     provider: { "@id": `${site.url}/#organization` },
-    areaServed: { "@type": "Country", name: site.countryName },
+    areaServed: { "@type": "Country", name: siteCopy[locale].countryName },
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: `${site.url}/contact`,
+      serviceUrl: `${site.url}${localePath(locale, "contact")}`,
       servicePhone: site.phone,
     },
   };

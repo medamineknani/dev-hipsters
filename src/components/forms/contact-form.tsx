@@ -5,23 +5,26 @@ import { AlertCircle, Check, Loader2, Send } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { submitContact } from "@/app/actions/contact";
-import { budgetOptions, serviceOptions } from "@/content/services";
-import { site, whatsappUrl } from "@/content/site";
+import { servicesCopy } from "@/content/services";
+import { dictionaries } from "@/content/dictionaries";
+import { site, siteCopy, whatsappUrl } from "@/content/site";
+import { localePath, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 type Errors = Partial<Record<string, string>>;
 
-const servicePresets: Record<string, string> = {
-  web: "Site web corporate / vitrine",
-  ecommerce: "E-commerce",
-  app: "Application web / plateforme métier",
-  transformation: "Transformation digitale",
-  marketing: "Stratégie & marketing digital",
-  social: "Réseaux sociaux & contenu",
-  ads: "Publicité payante",
-  studio: "Production vidéo / photo",
+/** Preset query (?service=) -> index in the localized options list. */
+const presetIndex: Record<string, number> = {
+  web: 0,
+  ecommerce: 1,
+  app: 2,
+  transformation: 3,
+  marketing: 4,
+  social: 5,
+  ads: 6,
+  studio: 7,
 };
 
 const fieldBase =
@@ -29,7 +32,10 @@ const fieldBase =
 const labelBase =
   "mb-2 block font-mono text-[0.58rem] uppercase tracking-[0.18em] text-bone/55";
 
-export function ContactForm() {
+export function ContactForm({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].contact.form;
+  const siteT = siteCopy[locale];
+  const { serviceOptions, budgetOptions } = servicesCopy[locale];
   const formRef = useRef<HTMLFormElement>(null);
   const mountedRef = useRef<number>(Date.now());
   const startedRef = useRef<number>(0);
@@ -44,13 +50,13 @@ export function ContactForm() {
 
   const preset = searchParams.get("service");
   useEffect(() => {
-    if (preset && servicePresets[preset]) setService(servicePresets[preset]);
-  }, [preset]);
+    const idx = preset ? presetIndex[preset] : undefined;
+    if (idx !== undefined) setService(serviceOptions[idx]);
+  }, [preset, serviceOptions]);
 
   const bottomLine = useMemo(
-    () =>
-      `Un projet en tête ? Écrivez-nous directement : ${site.email} — ${site.phone}`,
-    [],
+    () => `${t.submit} — ${site.email} — ${site.phone}`,
+    [t.submit],
   );
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -70,21 +76,19 @@ export function ContactForm() {
     const message = String(formData.get("message") ?? "").trim();
     const consent = formData.get("consent");
 
-    if (name.length < 2) localErrors.name = "Veuillez indiquer votre nom.";
+    if (name.length < 2) localErrors.name = t.errors.name;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-      localErrors.email = "Adresse email invalide.";
-    if (!/^[+()\s\d.-]{7,24}$/.test(phone))
-      localErrors.phone = "Numéro de téléphone invalide.";
-    if (!service) localErrors.service = "Veuillez sélectionner un service.";
-    if (message.length < 20)
-      localErrors.message = "Décrivez votre projet en au moins 20 caractères.";
-    if (!consent) localErrors.consent = "Merci d'accepter la politique de confidentialité.";
+      localErrors.email = t.errors.email;
+    if (!/^[+()\s\d.-]{7,24}$/.test(phone)) localErrors.phone = t.errors.phone;
+    if (!service) localErrors.service = t.errors.service;
+    if (message.length < 20) localErrors.message = t.errors.message;
+    if (!consent) localErrors.consent = t.errors.consent;
 
     if (Object.keys(localErrors).length) {
       setErrors(localErrors);
       setStatus("error");
-      setFeedback("Certains champs doivent être corrigés.");
-      setLiveMessage("Le formulaire contient des erreurs.");
+      setFeedback(t.errors.generic);
+      setLiveMessage(t.errors.generic);
       focusFirstError(localErrors);
       return;
     }
@@ -92,7 +96,8 @@ export function ContactForm() {
     setErrors({});
     setStatus("submitting");
     setFeedback("");
-    setLiveMessage("Envoi de votre demande en cours.");
+    setLiveMessage(t.submitting);
+    formData.set("locale", locale);
 
     try {
       const result = await submitContact(formData);
@@ -114,10 +119,8 @@ export function ContactForm() {
       }
     } catch {
       setStatus("error");
-      setFeedback(
-        "Impossible de joindre le serveur. Vérifiez votre connexion ou écrivez-nous à contact@devhipsters.tn.",
-      );
-      setLiveMessage("Échec de l'envoi.");
+      setFeedback(t.errors.network);
+      setLiveMessage(t.errors.network);
     }
   }
 
@@ -148,19 +151,19 @@ export function ContactForm() {
               <Check className="h-5 w-5" aria-hidden strokeWidth={2.5} />
             </span>
             <h2 className="mt-6 font-display text-[1.5rem] uppercase leading-tight text-bone">
-              Demande envoyée
+              {t.successTitle}
             </h2>
             <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-bone-dim/70">
               {feedback}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={whatsappUrl("Bonjour, je viens d'envoyer une demande via votre site.")}
+                href={whatsappUrl(siteT.defaultWhatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost !border-lime/40 !text-lime"
               >
-                <span>Continuer sur WhatsApp</span>
+                <span>{t.successWhatsapp}</span>
               </a>
               <button
                 type="button"
@@ -170,7 +173,7 @@ export function ContactForm() {
                 }}
                 className="btn btn-ghost"
               >
-                <span>Envoyer une autre demande</span>
+                <span>{t.successOther}</span>
               </button>
             </div>
           </motion.div>
@@ -185,27 +188,27 @@ export function ContactForm() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
-                label="Nom complet"
+                label={t.nameLabel}
                 name="name"
-                placeholder="Votre nom"
+                placeholder={t.namePlaceholder}
                 required
                 error={errors.name}
                 disabled={disabled}
                 autoComplete="name"
               />
               <Field
-                label="Société"
+                label={t.companyLabel}
                 name="company"
-                placeholder="Nom de votre entreprise (optionnel)"
+                placeholder={t.companyPlaceholder}
                 error={errors.company}
                 disabled={disabled}
                 autoComplete="organization"
               />
               <Field
-                label="Email"
+                label={t.emailLabel}
                 name="email"
                 type="email"
-                placeholder="vous@entreprise.tn"
+                placeholder={t.emailPlaceholder}
                 required
                 error={errors.email}
                 disabled={disabled}
@@ -213,10 +216,10 @@ export function ContactForm() {
                 inputMode="email"
               />
               <Field
-                label="Téléphone"
+                label={t.phoneLabel}
                 name="phone"
                 type="tel"
-                placeholder="+216 __ ___ ___"
+                placeholder={t.phonePlaceholder}
                 required
                 error={errors.phone}
                 disabled={disabled}
@@ -226,7 +229,7 @@ export function ContactForm() {
 
               <div>
                 <label htmlFor="service" className={labelBase}>
-                  Service souhaité <span className="text-lime">*</span>
+                  {t.serviceLabel} <span className="text-lime">*</span>
                 </label>
                 <select
                   id="service"
@@ -246,7 +249,7 @@ export function ContactForm() {
                   }}
                 >
                   <option value="" disabled>
-                    Sélectionner…
+                    {t.selectPrompt}
                   </option>
                   {serviceOptions.map((opt) => (
                     <option key={opt} value={opt} className="bg-ink-900 text-bone">
@@ -259,7 +262,8 @@ export function ContactForm() {
 
               <div>
                 <label htmlFor="budget" className={labelBase}>
-                  Budget <span className="normal-case tracking-normal text-muted">(optionnel)</span>
+                  {t.budgetLabel}{" "}
+                  <span className="normal-case tracking-normal text-muted">{t.budgetOptional}</span>
                 </label>
                 <select
                   id="budget"
@@ -274,7 +278,7 @@ export function ContactForm() {
                     backgroundPosition: "right 1rem center",
                   }}
                 >
-                  <option value="">Non précisé</option>
+                  <option value="">{t.budgetNone}</option>
                   {budgetOptions.map((opt) => (
                     <option key={opt} value={opt} className="bg-ink-900 text-bone">
                       {opt}
@@ -286,7 +290,7 @@ export function ContactForm() {
 
             <div>
               <label htmlFor="message" className={labelBase}>
-                Votre projet <span className="text-lime">*</span>
+                {t.messageLabel} <span className="text-lime">*</span>
               </label>
               <textarea
                 id="message"
@@ -294,7 +298,7 @@ export function ContactForm() {
                 rows={6}
                 required
                 disabled={disabled}
-                placeholder="Décrivez votre contexte, vos objectifs et votre échéance. Plus vous êtes précis, plus notre réponse sera utile."
+                placeholder={t.messagePlaceholder}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : "message-hint"}
                 className={cn(fieldBase, "resize-y leading-relaxed")}
@@ -303,7 +307,7 @@ export function ContactForm() {
                 <FieldError id="message-error" message={errors.message} />
               ) : (
                 <p id="message-hint" className="mt-2 text-[0.72rem] text-muted">
-                  20 caractères minimum.
+                  {t.messageHint}
                 </p>
               )}
             </div>
@@ -339,10 +343,12 @@ export function ContactForm() {
                   />
                 </span>
                 <span>
-                  J'accepte que mes informations soient utilisées pour répondre à ma
-                  demande, conformément à la{" "}
-                  <a href="/confidentialite" className="text-lime underline underline-offset-2">
-                    politique de confidentialité
+                  {t.consentPrefix}{" "}
+                  <a
+                    href={localePath(locale, "privacy")}
+                    className="text-lime underline underline-offset-2"
+                  >
+                    {t.consentLink}
                   </a>
                   . <span className="text-lime">*</span>
                 </span>
@@ -370,7 +376,7 @@ export function ContactForm() {
                         href={`mailto:${site.email}`}
                         className="mt-1 inline-block text-[0.8rem] text-lime underline underline-offset-2"
                       >
-                        Écrire à {site.email}
+                        {siteT.cta.emailUs}
                       </a>
                     </div>
                   </div>
@@ -388,19 +394,19 @@ export function ContactForm() {
                   {status === "submitting" ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                      Envoi en cours…
+                      {t.submitting}
                     </>
                   ) : (
                     <>
-                      Envoyer ma demande
+                      {t.submit}
                       <Send className="h-3.5 w-3.5" aria-hidden />
                     </>
                   )}
                 </span>
               </button>
               <p className="text-[0.72rem] leading-relaxed text-muted">
-                Réponse sous 1 à 2 jours ouvrés.
-                <br className="hidden sm:block" /> Vos données ne sont jamais revendues.
+                {t.responseNote}
+                <br className="hidden sm:block" /> {t.privacyNote}
               </p>
             </div>
 

@@ -1,6 +1,6 @@
 # Dev Hipsters — Site corporate
 
-Site vitrine premium pour **Dev Hipsters**, agence digitale basée à Sousse (Tunisie).
+Site vitrine premium **bilingue (FR / EN)** pour **Dev Hipsters**, agence digitale basée à Sousse (Tunisie).
 Trois expertises : développement web & transformation digitale, marketing digital, studio de contenu.
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · Framer Motion · Lucide
@@ -31,41 +31,44 @@ Autres scripts :
 ```
 src/
 ├── app/
-│   ├── layout.tsx                 Shell global, métadonnées, JSON-LD, header/footer
-│   ├── page.tsx                   Accueil
-│   ├── expertises/                Vue d'ensemble des 3 divisions
-│   ├── developpement-web/         Expertise 01
-│   ├── marketing-digital/         Expertise 02
-│   ├── studio-contenu/            Expertise 03 (studio en préparation)
-│   ├── a-propos/                  Agence + direction
-│   ├── contact/                   Coordonnées + formulaire
-│   ├── mentions-legales/          Mentions légales
-│   ├── confidentialite/           Politique de confidentialité
+│   ├── layout.tsx                 Racine minimale (métadonnées globales, fonts)
+│   ├── [locale]/
+│   │   ├── layout.tsx             <html lang/dir>, header, footer, JSON-LD
+│   │   └── [[...slug]]/page.tsx   Route unique : résout (langue, slug) → page
+│   ├── not-found.tsx              404 globale, bilingue
 │   ├── actions/contact.ts         Server Action du formulaire
-│   ├── sitemap.ts                 Sitemap XML généré
+│   ├── sitemap.ts                 Sitemap FR + EN avec hreflang
 │   ├── robots.ts                  robots.txt généré
 │   └── globals.css                Design system (tokens, primitives)
+├── middleware.ts                  "/" et anciennes URL → /fr (préfixe de langue)
+├── views/                         Un composant par page (home, web, marketing, studio…)
 ├── components/
-│   ├── brand/logo.tsx             Wordmark + monogramme
-│   ├── layout/                    Header, menu mobile, footer, FAB WhatsApp
+│   ├── brand/logo.tsx             Wordmark + emblème
+│   ├── layout/                    Header, menu mobile, footer, FAB WhatsApp, sélecteur FR/EN
 │   ├── sections/                  Blocs de page réutilisables
 │   ├── forms/contact-form.tsx     Formulaire (validation, états, a11y)
-│   └── ui/                        Reveal, SectionHeading, Atmosphere, CTA…
+│   └── ui/                        Reveal, SectionHeading, Atmosphere…
 ├── content/
-│   ├── site.ts                    Coordonnées, navigation, réseaux sociaux
-│   └── services.ts                Divisions, méthode, valeurs, portfolio
-├── i18n/config.ts                 Architecture de localisation (FR prêt, EN/AR prévu)
+│   ├── site.ts                    Coordonnées + libellés d'interface (`siteCopy[locale]`)
+│   ├── services.ts                Divisions, méthode, valeurs, portfolio (`servicesCopy[locale]`)
+│   └── dictionaries.ts            Contenus des 9 pages, FR + EN
+├── i18n/config.ts                 Langues, slugs par langue, helpers d'URL
 └── lib/
-    ├── contact-schema.ts          Schéma Zod partagé client/serveur
-    ├── contact-service.ts         Pipeline: honeypot → validation → rate limit → envoi
-    ├── mailer.ts                  Transport SMTP + emails HTML (notification + confirmation)
-    └── schema.ts                  Générateurs JSON-LD (Organization, LocalBusiness, Service…)
+    ├── metadata.ts                Métadonnées + canonical + hreflang par page
+    ├── contact-schema.ts          Schéma Zod localisé (FR/EN)
+    ├── contact-service.ts         Pipeline : honeypot → validation → rate limit → envoi
+    ├── mailer.ts                  Transport SMTP + emails HTML
+    └── schema.ts                  Générateurs JSON-LD localisés
 ```
 
 ### Principes
 
 - **Un seul endroit pour le contenu.** Textes, liens, coordonnées et listes de services
-  vivent dans `src/content/`. Modifier une expertise se fait dans un fichier, pas dans 6 pages.
+  vivent dans `src/content/`, par langue. Modifier une expertise se fait dans un fichier,
+  pas dans 6 pages.
+- **Une route, deux langues.** `src/app/[locale]/[[...slug]]` résout la paire
+  `(langue, slug)` via `src/i18n/config.ts` : chaque page a donc son URL propre dans
+  chaque langue (`/fr/developpement-web`, `/en/web-development`).
 - **Server Components par défaut.** `"use client"` est réservé aux composants qui ont besoin
   du mouvement, d'un état ou d'événements (hero, formulaire, grilles animées).
 - **Composants de section génériques** (`PageHero`, `FeatureList`, `SplitStatement`,
@@ -159,16 +162,28 @@ Primitives utilitaires `.shell`, `.eyebrow`, `.btn-primary`, `.btn-ghost`, `.car
 
 ---
 
-## 7. Internationalisation (préparation)
+## 7. Internationalisation (FR + EN)
 
-`src/i18n/config.ts` définit `locales`, `defaultLocale` et `localeDir` (`ar` ⇒ `rtl`).
-Le contenu est déjà isolé dans `src/content/` avec une interface typée.
+Le site est **entièrement bilingue**, le français restant la langue par défaut.
 
-Pour activer EN / AR :
-1. Dupliquer `src/content/` → `src/content/en/`, `src/content/ar/`.
-2. Déplacer les routes sous `src/app/[locale]/`.
-3. Renseigner `dir={localeDir[locale]}` sur `<html>` (déjà consommé dans `globals.css`).
-4. Ajouter les `alternates.languages` correspondants dans les métadonnées.
+| Langue | URLs | `<html lang>` |
+| --- | --- | --- |
+| Français (défaut) | `/fr`, `/fr/expertises`, `/fr/developpement-web`, `/fr/marketing-digital`, `/fr/studio-contenu`, `/fr/a-propos`, `/fr/contact`, `/fr/mentions-legales`, `/fr/confidentialite` | `fr-TN` |
+| English | `/en`, `/en/expertise`, `/en/web-development`, `/en/digital-marketing`, `/en/content-studio`, `/en/about`, `/en/contact`, `/en/legal-notice`, `/en/privacy` | `en` |
+
+- `/` et toute ancienne URL sans préfixe sont redirigés (308) vers leur équivalent `/fr`.
+- Chaque page déclare `alternates.languages` (hreflang `fr-TN`, `en`, `x-default`),
+  un canonical propre et des Open Graph localisés.
+- Le sélecteur FR / EN du header et du menu mobile **conserve la page courante**.
+- Le formulaire de contact renvoie ses messages de validation dans la langue de la page.
+- Le sitemap liste les deux langues avec leurs alternates.
+
+### Ajouter une langue (arabe, par exemple)
+
+1. Ajouter la langue à `locales` et son entrée dans `slugs` (`src/i18n/config.ts`).
+2. `localeDir` passe à `rtl` pour cette langue : `<html dir>` suit automatiquement.
+3. Ajouter la traduction complète dans `dictionaries.ts`, `siteCopy` et `servicesCopy`.
+4. Ajouter la langue aux listes `keywords` de `src/app/[locale]/layout.tsx`.
 
 ---
 
@@ -211,7 +226,7 @@ Placer Nginx en reverse proxy avec HTTPS, et un gestionnaire de processus
 | --- | --- |
 | Liens réseaux sociaux | `socials` dans `src/content/site.ts` |
 | Réalisations / portfolio | `portfolio` dans `src/content/services.ts` |
-| Portrait du dirigeant | `src/app/a-propos/page.tsx` (bloc « Portrait à venir ») |
+| Portrait du dirigeant | Déposer `public/images/director.jpg` — il est utilisé automatiquement sur la page Agence |
 | Photographies définitives | `public/images/` (mêmes noms de fichiers) |
 
 ### Identité visuelle

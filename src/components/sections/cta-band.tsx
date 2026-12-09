@@ -5,9 +5,11 @@ import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { LinesReveal, Reveal } from "@/components/ui/reveal";
-import { defaultWhatsappMessage, site, whatsappUrl } from "@/content/site";
+import { site, siteCopy, whatsappUrl } from "@/content/site";
+import { localePath, type Locale } from "@/i18n/config";
 
 type CtaBandProps = {
+  locale: Locale;
   eyebrow?: string;
   title: string[];
   text?: string;
@@ -15,13 +17,27 @@ type CtaBandProps = {
   image?: string;
 };
 
+const defaultText = {
+  fr: "Décrivez-nous votre contexte. Nous revenons vers vous avec une première lecture du besoin et une proposition d'approche — sans engagement.",
+  en: "Tell us about your context. We'll come back with a first read on your needs and a proposed approach — no strings attached.",
+};
+
+function dictionariesEyebrow(locale: Locale) {
+  return locale === "fr" ? "Prochaine étape" : "Next step";
+}
+
 export function CtaBand({
-  eyebrow = "Prochaine étape",
+  locale,
+  eyebrow,
   title,
-  text = "Décrivez-nous votre contexte. Nous revenons vers vous avec une première lecture du besoin et une proposition d'approche — sans engagement.",
-  primaryLabel = "Démarrer un projet",
+  text,
+  primaryLabel,
   image,
 }: CtaBandProps) {
+  const t = siteCopy[locale];
+  const resolvedEyebrow = eyebrow ?? dictionariesEyebrow(locale);
+  const resolvedText = text ?? defaultText[locale];
+  const resolvedPrimary = primaryLabel ?? t.cta.startProject;
   return (
     <section className="relative overflow-hidden border-t border-white/[0.08] bg-ink-950 py-section">
       {image ? (
@@ -45,7 +61,7 @@ export function CtaBand({
           <div>
             <div className="mb-6 flex items-center gap-3">
               <span className="h-1.5 w-1.5 bg-lime" aria-hidden />
-              <span className="eyebrow">{eyebrow}</span>
+              <span className="eyebrow">{resolvedEyebrow}</span>
             </div>
             <LinesReveal
               lines={title}
@@ -55,24 +71,24 @@ export function CtaBand({
           </div>
 
           <Reveal delay={0.15} className="lg:pb-2">
-            <p className="text-[0.98rem] leading-relaxed text-bone-dim/70">{text}</p>
+            <p className="text-[0.98rem] leading-relaxed text-bone-dim/70">{resolvedText}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/contact" className="btn btn-primary">
+              <Link href={localePath(locale, "contact")} className="btn btn-primary">
                 <span>
-                  {primaryLabel}
+                  {resolvedPrimary}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </span>
               </Link>
               <a
-                href={whatsappUrl(defaultWhatsappMessage)}
+                href={whatsappUrl(t.defaultWhatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-ghost"
               >
                 <span>
                   <MessageCircle className="h-4 w-4" aria-hidden />
-                  WhatsApp
+                  {t.cta.whatsapp}
                 </span>
               </a>
             </div>

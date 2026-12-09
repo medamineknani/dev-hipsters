@@ -6,10 +6,29 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { ArrowUpRight, Circle } from "lucide-react";
 import { LinesReveal, Reveal } from "@/components/ui/reveal";
+import { dictionaries } from "@/content/dictionaries";
+import { siteCopy } from "@/content/site";
+import { localePath, type Locale } from "@/i18n/config";
 
-const tags = ["Reels & Shorts", "Films de marque", "UGC", "Photo produit", "Podcast", "Motion design"];
+const tags = {
+  fr: ["Reels & Shorts", "Films de marque", "UGC", "Photo produit", "Podcast", "Motion design"],
+  en: ["Reels & Shorts", "Brand films", "UGC", "Product photo", "Podcast", "Motion design"],
+};
 
-export function StudioTeaser() {
+const teaserText = {
+  fr: "Nous préparons un espace de production dédié aux professionnels, entrepreneurs et marques : un lieu pensé pour créer des contenus qui portent une intention, du concept initial à la livraison finale. Le studio ouvre prochainement — les demandes de projet sont déjà ouvertes.",
+  en: "We're preparing a production space for professionals, entrepreneurs and brands: a place designed to create content that carries intent, from the first concept to final delivery. The studio opens soon — project requests are already open.",
+};
+
+const ctaLabels = {
+  fr: { discover: "Découvrir notre univers créatif", book: "Réserver une session" },
+  en: { discover: "Discover our creative world", book: "Book a session" },
+};
+
+export function StudioTeaser({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale].studio;
+  const site = siteCopy[locale];
+  const tags_ = tags[locale];
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -39,7 +58,7 @@ export function StudioTeaser() {
             <div className="absolute right-4 top-4 flex items-center gap-2 border border-lime/40 bg-ink-950/70 px-3 py-2 backdrop-blur-sm">
               <Circle className="h-2 w-2 animate-pulse-dot fill-lime text-lime" aria-hidden />
               <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-lime">
-                En préparation
+                {site.ui.studioBadge}
               </span>
             </div>
 
@@ -52,31 +71,27 @@ export function StudioTeaser() {
 
                 <LinesReveal
                   as="h2"
-                  lines={["YOUR IDEAS.", "OUR STUDIO.", "CONTENT THAT CONNECTS."]}
+                  lines={t.title}
                   className="display text-[clamp(1.7rem,4.4vw,3.6rem)] leading-[0.98] text-bone"
                   delay={0.05}
                 />
 
                 <p className="mt-5 max-w-lg text-[0.96rem] leading-relaxed text-bone-dim/75">
-                  Nous préparons un espace de production dédié aux professionnels,
-                  entrepreneurs et marques : un lieu pensé pour créer des contenus qui
-                  portent une intention, du concept initial à la livraison finale.
-                  Le studio ouvre prochainement — les demandes de projet sont déjà
-                  ouvertes.
+                  {teaserText[locale]}
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link href="/studio-contenu" className="btn btn-primary">
+                  <Link href={localePath(locale, "studio")} className="btn btn-primary">
                     <span>
-                      Découvrir notre univers créatif
+                      {ctaLabels[locale].discover}
                       <ArrowUpRight className="h-4 w-4" aria-hidden />
                     </span>
                   </Link>
                   <Link
-                    href="/contact?service=studio"
+                    href={`${localePath(locale, "contact")}?service=studio`}
                     className="btn btn-ghost !border-white/25"
                   >
-                    <span>Réserver une session</span>
+                    <span>{ctaLabels[locale].book}</span>
                   </Link>
                 </div>
               </div>
@@ -84,7 +99,7 @@ export function StudioTeaser() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] px-6 py-4 md:px-10">
-            {tags.map((t) => (
+            {tags_.map((t) => (
               <Reveal key={t} y={10} amount={0.6}>
                 <span className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-bone/55">
                   <span className="mr-2 text-lime">·</span>

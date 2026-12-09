@@ -4,15 +4,20 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
-import { divisions } from "@/content/services";
+import { servicesCopy } from "@/content/services";
+import { dictionaries } from "@/content/dictionaries";
+import { localePath, type Locale } from "@/i18n/config";
 import { Emblem } from "@/components/brand/logo";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { HeroWords } from "@/components/ui/reveal";
-import { defaultWhatsappMessage, whatsappUrl } from "@/content/site";
+import { siteCopy, whatsappUrl } from "@/content/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function HomeHero() {
+export function HomeHero({ locale }: { locale: Locale }) {
+  const divisions = servicesCopy[locale].divisions;
+  const t = dictionaries[locale].home;
+  const site = siteCopy[locale];
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -44,16 +49,16 @@ export function HomeHero() {
               <span className="relative h-1.5 w-1.5 rounded-full bg-lime" />
             </span>
             <span className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-bone/70">
-              Agence digitale · Sousse, Tunisie
+              {t.heroEyebrow}
             </span>
           </span>
           <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden />
           <span className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted">
-            Développement · Marketing · Studio
+            {t.heroDivisions}
           </span>
         </motion.div>
 
-        <div className="grid gap-10 pt-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8 lg:pt-14">
+        <div className="grid gap-10 pt-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-center lg:gap-8 lg:pt-14">
           {/* Headline block */}
           <div className="relative">
             <h1 className="display text-display-xl text-bone">
@@ -64,7 +69,7 @@ export function HomeHero() {
                   animate={{ y: "0%", rotate: 0, opacity: 1 }}
                   transition={{ duration: 1.15, ease: EASE }}
                 >
-                  WE BUILD
+                  {t.heroTitleLines[0]}
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
@@ -74,7 +79,7 @@ export function HomeHero() {
                   animate={{ y: "0%", rotate: 0, opacity: 1 }}
                   transition={{ duration: 1.15, delay: 0.11, ease: EASE }}
                 >
-                  DIGITAL
+                  {t.heroTitleLines[1]}
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
@@ -84,7 +89,7 @@ export function HomeHero() {
                   animate={{ y: "0%", rotate: 0, opacity: 1 }}
                   transition={{ duration: 1.15, delay: 0.22, ease: EASE }}
                 >
-                  EXPERIENCES
+                  {t.heroTitleLines[2]}
                 </motion.span>
               </span>
               <span className="mt-3 block font-display text-[clamp(1.15rem,2.5vw,1.95rem)] uppercase leading-[1.15] tracking-[-0.03em] text-lime">
@@ -94,7 +99,7 @@ export function HomeHero() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
                 >
-                  That move businesses forward.
+                  {t.heroAccent}
                 </motion.span>
               </span>
             </h1>
@@ -105,9 +110,7 @@ export function HomeHero() {
               transition={{ duration: 0.9, delay: 0.62, ease: EASE }}
               className="mt-8 max-w-xl text-[1.02rem] leading-relaxed text-bone-dim/70 md:text-[1.08rem]"
             >
-              Des plateformes numériques à la transformation digitale, des stratégies
-              marketing au storytelling visuel : nous aidons les entreprises ambitieuses
-              à transformer leurs idées en impact concret.
+              {t.heroParagraph}
             </motion.p>
 
             <motion.div
@@ -116,26 +119,26 @@ export function HomeHero() {
               transition={{ duration: 0.9, delay: 0.72, ease: EASE }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <Link href="/contact" className="btn btn-primary">
+              <Link href={localePath(locale, "contact")} className="btn btn-primary">
                 <span>
-                  Parlons de votre projet
+                  {site.cta.talk}
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </span>
               </Link>
               <a href="#expertises" className="btn btn-ghost">
                 <span>
-                  Nos expertises
+                  {site.cta.ourExpertise}
                   <ArrowDown className="h-4 w-4" aria-hidden />
                 </span>
               </a>
               <a
-                href={whatsappUrl(defaultWhatsappMessage)}
+                href={whatsappUrl(site.defaultWhatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ml-1 flex items-center gap-2 px-2 py-2 font-display text-[0.72rem] uppercase tracking-[0.14em] text-muted transition-colors hover:text-lime"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
-                WhatsApp
+                {site.cta.whatsapp}
               </a>
             </motion.div>
           </div>
@@ -166,21 +169,13 @@ export function HomeHero() {
               <span className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-lime/40" aria-hidden />
               <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-lime/40" aria-hidden />
 
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between bg-ink-950/70 px-3 py-2 backdrop-blur-sm">
-                <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-bone/60">
-                  Sousse — Tunisie
-                </span>
-                <span className="font-mono text-[0.55rem] tracking-[0.2em] text-lime">
-                  {"{ / }"}
-                </span>
-              </div>
             </div>
           </motion.div>
         </div>
 
         {/* Division selector */}
         <motion.nav
-          aria-label="Nos trois domaines d'expertise"
+          aria-label={t.servicesEyebrow}
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.9, ease: EASE }}
@@ -188,8 +183,8 @@ export function HomeHero() {
         >
           {divisions.map((d, i) => (
             <Link
-              key={d.slug}
-              href={d.href}
+              key={d.page}
+              href={localePath(locale, d.page)}
               className={`group relative flex items-center justify-between gap-4 border-b border-white/[0.09] py-5 transition-colors md:border-b-0 md:border-r md:py-6 md:pr-6 ${
                 i === 0 ? "md:pl-0" : "md:pl-6"
               } ${i === 2 ? "md:border-r-0" : ""} hover:bg-white/[0.02]`}

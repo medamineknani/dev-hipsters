@@ -1,10 +1,19 @@
 "use client";
 
-import { values } from "@/content/services";
+import { servicesCopy } from "@/content/services";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
+import type { Locale } from "@/i18n/config";
 
-export function ValuesGrid({ columns = 3 }: { columns?: 2 | 3 }) {
+export function ValuesGrid({
+  locale,
+  columns = 3,
+}: {
+  locale: Locale;
+  columns?: 2 | 3;
+}) {
+  const values = servicesCopy[locale].values;
+
   return (
     <div
       className={cn(
@@ -27,9 +36,7 @@ export function ValuesGrid({ columns = 3 }: { columns?: 2 | 3 }) {
               <h3 className="mt-4 font-display text-[1.15rem] uppercase leading-tight tracking-[-0.01em] text-bone transition-colors group-hover:text-lime">
                 {v.title}
               </h3>
-              <p className="mt-3 text-[0.9rem] leading-relaxed text-bone-dim/60">
-                {v.text}
-              </p>
+              <p className="mt-3 text-[0.9rem] leading-relaxed text-bone-dim/60">{v.text}</p>
               <span
                 className="absolute bottom-0 left-0 h-px w-0 bg-lime transition-all duration-700 ease-editorial group-hover:w-full"
                 aria-hidden

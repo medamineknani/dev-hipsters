@@ -1,4 +1,9 @@
-import { contactSchema, type ContactResult } from "@/lib/contact-schema";
+import {
+  contactMessages,
+  createContactSchema,
+  localeFromFormData,
+  type ContactResult,
+} from "@/lib/contact-schema";
 import { mailerConfigured, sendContactEmails } from "@/lib/mailer";
 
 /**
@@ -67,13 +72,16 @@ export async function processContactSubmission(
     elapsedMs: formData.get("elapsedMs"),
   };
 
+  const locale = localeFromFormData(formData);
+  const m = contactMessages(locale);
+
   // 1. Honeypot — silently accepted, never forwarded
   if (typeof raw.website === "string" && raw.website.length > 0) {
-    return { ok: true, message: "Merci, votre demande a bien été envoyée." };
+    return { ok: true, message: m.honeypotAck };
   }
 
   // 2. Validation
-  const parsed = contactSchema.safeParse(raw);
+  const parsed = createContactSchema(locale).safeParse(raw);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
@@ -82,7 +90,7 @@ export async function processContactSubmission(
     }
     return {
       ok: false,
-      message: "Certains champs doivent être corrigés.",
+      message: m.invalidFields,
       fieldErrors: fieldErrors as Partial<Record<string, string>>,
     };
   }
@@ -91,15 +99,14 @@ export async function processContactSubmission(
 
   // 3. Timing guard — a human cannot fill this form in under 2.5s
   if (typeof data.elapsedMs === "number" && data.elapsedMs < 2500) {
-    return { ok: false, message: "Envoi trop rapide. Merci de réessayer." };
+    return { ok: false, message: m.tooFast };
   }
 
   // 4. Rate limit per IP
   if (isRateLimited(clientIp)) {
     return {
       ok: false,
-      message:
-        "Trop de demandes envoyées récemment. Merci de réessayer dans quelques minutes ou de nous appeler directement.",
+      message: m.rateLimited,
     };
   }
 
@@ -112,7 +119,7 @@ export async function processContactSubmission(
   if (!turnstileOk) {
     return {
       ok: false,
-      message: "La vérification anti-robot a échoué. Merci de réessayer.",
+      message: m.turnstileFailed,
     };
   }
 
@@ -123,24 +130,21 @@ export async function processContactSubmission(
     );
     return {
       ok: false,
-      message:
-        "L'envoi par email est momentanément indisponible. Merci de nous écrire directement à contact@devhipsters.tn ou de nous appeler au +216 52 777 819.",
+      message: m.mailerUnavailable,
     };
   }
 
   try {
-    await sendContactEmails(data);
+    await sendContactEmails(data, locale);
     return {
       ok: true,
-      message:
-        "Merci ! Votre demande nous est bien parvenue. Nous revenons vers vous sous 1 à 2 jours ouvrés.",
+      message: m.success,
     };
   } catch (err) {
     console.error("[contact] send failed", err);
     return {
       ok: false,
-      message:
-        "Une erreur technique a empêché l'envoi. Merci de réessayer ou de nous contacter directement à contact@devhipsters.tn.",
+      message: m.failure,
     };
   }
 }

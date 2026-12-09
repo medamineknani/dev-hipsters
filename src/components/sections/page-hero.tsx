@@ -7,10 +7,12 @@ import { ChevronRight } from "lucide-react";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { HeroWords } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
+import { localeA11y, defaultLocale, type Locale } from "@/i18n/config";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type PageHeroProps = {
+  locale?: Locale;
   eyebrow: string;
   index?: string;
   title: string[];
@@ -25,6 +27,7 @@ type PageHeroProps = {
 };
 
 export function PageHero({
+  locale = defaultLocale,
   eyebrow,
   index,
   title,
@@ -45,7 +48,7 @@ export function PageHero({
 
       <div className="shell relative">
         {/* Breadcrumb */}
-        <nav aria-label="Fil d'Ariane">
+        <nav aria-label={localeA11y[locale].breadcrumb}>
           <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted">
             {breadcrumb.map((crumb, i) => (
               <li key={crumb.label} className="flex items-center gap-1.5">
