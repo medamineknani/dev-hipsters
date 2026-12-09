@@ -214,5 +214,22 @@ Placer Nginx en reverse proxy avec HTTPS, et un gestionnaire de processus
 | Portrait du dirigeant | `src/app/a-propos/page.tsx` (bloc « Portrait à venir ») |
 | Photographies définitives | `public/images/` (mêmes noms de fichiers) |
 
+### Identité visuelle
+
+Le logo officiel (tête de cerf + sigle `{/}`, mot-symbole italique) a été vectorisé
+depuis le PNG fourni :
+
+| Fichier | Rôle |
+| --- | --- |
+| `src/components/brand/logo.tsx` | Composants `<Emblem />`, `<Wordmark />`, `<Logo />` (tracés SVG inline) |
+| `public/images/logo-emblem.svg` | Emblème seul, `currentColor` |
+| `public/images/logo-wordmark.svg` | Mot-symbole seul, `currentColor` |
+| `public/icon.svg`, `public/icon.png`, `public/apple-icon.png` | Favicon et icône d'application |
+
+Les deux SVG utilisent `currentColor` : changez la couleur du texte parent pour les
+recolorer (lime, bone, noir…). Dans l'emblème, le `{/}` est une **découpe**
+(`fill-rule="evenodd"`), il prend donc automatiquement la couleur du fond sur lequel
+l'emblème est posé — c'est le comportement du fichier original.
+
 Aucun témoignage client, chiffre de performance, certification ou partenariat n'a été inventé.
 Le studio de contenu est explicitement présenté comme **en préparation**, avec demandes ouvertes.
