@@ -39,7 +39,10 @@ const config: Config = {
         eyebrow: ["0.6875rem", { lineHeight: "1", letterSpacing: "0.22em" }],
       },
       spacing: {
-        section: "clamp(5rem, 10vw, 9.5rem)",
+        // Section rhythm. Two stacked sections share this breathing space on
+        // each side (~144px total at desktop); the previous value stacked to
+        // ~290px of empty band between blocks.
+        section: "clamp(3.25rem, 5.4vw, 4.5rem)",
         gutter: "clamp(1.25rem, 4vw, 4rem)",
       },
       maxWidth: {

@@ -76,7 +76,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       {/* ── Services ── */}
       <section id="expertises" aria-labelledby="expertises-title">
-        <div className="shell pt-section">
+        <div className="shell py-section">
           <SectionHeading
             id="expertises-title"
             eyebrow={t.servicesEyebrow}

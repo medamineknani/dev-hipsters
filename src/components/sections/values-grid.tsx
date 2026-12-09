@@ -15,15 +15,20 @@ export function ValuesGrid({
   const values = servicesCopy[locale].values;
 
   return (
-    <div
+    /*
+      The grid lives ON the Stagger (a real box) so its IntersectionObserver
+      can fire. A `display: contents` wrapper has no layout box and
+      `whileInView` would never trigger, leaving the cells at opacity 0.
+    */
+    <Stagger
       className={cn(
         "grid border-t border-white/[0.08] md:grid-cols-2",
         columns === 3 ? "lg:grid-cols-3" : "",
       )}
+      stagger={0.07}
     >
-      <Stagger className="contents" stagger={0.07}>
-        {values.map((v, i) => (
-          <StaggerItem key={v.title}>
+      {values.map((v, i) => (
+        <StaggerItem key={v.title}>
             <div
               className={cn(
                 "group relative h-full border-b border-white/[0.08] px-0 py-8 transition-colors md:border-r md:px-7 md:py-9 md:first:pl-0",
@@ -43,8 +48,7 @@ export function ValuesGrid({
               />
             </div>
           </StaggerItem>
-        ))}
-      </Stagger>
-    </div>
+      ))}
+    </Stagger>
   );
 }

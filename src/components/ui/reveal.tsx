@@ -145,21 +145,34 @@ export function LinesReveal({
   return (
     <Tag className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.06em]">
+        /*
+          The `whileInView` trigger lives on the MASK (a plain, unclipped
+          box). The moving line starts translated below the mask — observing
+          it directly would never reach the visibility threshold, because
+          `overflow: hidden` clips its intersection ratio to zero.
+        */
+        <motion.span
+          key={i}
+          className="block overflow-hidden pb-[0.06em]"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.35 }}
+          variants={{ hidden: {}, show: {} }}
+        >
           <motion.span
             className={cn("block", lineClassName)}
-            initial={{ y: "110%", opacity: 0 }}
-            whileInView={{ y: "0%", opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              duration: 1,
-              delay: delay + i * 0.09,
-              ease: EASE,
+            variants={{
+              hidden: { y: "110%", opacity: 0 },
+              show: {
+                y: "0%",
+                opacity: 1,
+                transition: { duration: 1, delay: delay + i * 0.09, ease: EASE },
+              },
             }}
           >
             {line}
           </motion.span>
-        </span>
+        </motion.span>
       ))}
     </Tag>
   );

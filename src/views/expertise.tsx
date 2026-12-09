@@ -40,7 +40,7 @@ export function ExpertiseView({ locale }: { locale: Locale }) {
         compact
       />
 
-      <section className="pt-section">
+      <section className="py-section">
         <div className="shell">
           <SectionHeading
             eyebrow={t.overviewEyebrow}

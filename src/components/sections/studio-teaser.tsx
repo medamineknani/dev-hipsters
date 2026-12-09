@@ -41,7 +41,7 @@ export function StudioTeaser({ locale }: { locale: Locale }) {
     <section className="relative border-t border-white/[0.08] bg-ink-950 py-section" id="studio">
       <div className="shell">
         <div ref={ref} className="relative overflow-hidden border border-white/[0.09] bg-ink-900">
-          <div className="relative aspect-[16/10] w-full overflow-hidden md:aspect-[21/9]">
+          <div className="relative w-full overflow-hidden md:aspect-[21/9]">
             <motion.div style={{ y }} className="absolute inset-[-6%]">
               <Image
                 src="/images/studio-hero.jpg"
@@ -62,7 +62,10 @@ export function StudioTeaser({ locale }: { locale: Locale }) {
               </span>
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 lg:p-12">
+            {/* In flow on small screens (content drives the height, with top
+                clearance for the badge); overlay from md up, where the 21/9
+                frame is tall enough to hold it. */}
+            <div className="relative inset-x-0 bottom-0 p-6 pt-16 md:absolute md:p-10 lg:p-12">
               <div className="max-w-2xl">
                 <div className="mb-5 flex items-center gap-3">
                   <span className="h-1.5 w-1.5 bg-lime" aria-hidden />
