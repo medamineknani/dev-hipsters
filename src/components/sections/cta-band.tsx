@@ -14,7 +14,12 @@ type CtaBandProps = {
   title: string[];
   text?: string;
   primaryLabel?: string;
-  image?: string;
+  /**
+   * "director" uses Mohamed Amine Knani's portrait, composed so the copy sits
+   * over the quiet part of the frame. "none" renders the atmosphere only.
+   */
+  visual?: "director" | "none";
+  imageAlt?: string;
 };
 
 const defaultText = {
@@ -32,7 +37,8 @@ export function CtaBand({
   title,
   text,
   primaryLabel,
-  image,
+  visual = "none",
+  imageAlt,
 }: CtaBandProps) {
   const t = siteCopy[locale];
   const resolvedEyebrow = eyebrow ?? dictionariesEyebrow(locale);
@@ -40,17 +46,38 @@ export function CtaBand({
   const resolvedPrimary = primaryLabel ?? t.cta.startProject;
   return (
     <section className="relative overflow-hidden border-t border-white/[0.08] bg-ink-950 py-section">
-      {image ? (
+      {visual === "director" ? (
         <>
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover opacity-[0.22]"
-            aria-hidden
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/80 to-ink-950" />
+          {/*
+            Portrait column. On large screens it occupies the right 46% so the
+            face is never cropped by the section height; on small screens it
+            fades behind the copy with a heavier scrim for legibility.
+          */}
+          <div className="absolute inset-y-0 right-0 hidden w-[46%] lg:block" aria-hidden>
+            <Image
+              src="/images/director-wide.jpg"
+              alt=""
+              fill
+              sizes="46vw"
+              className="object-cover object-[50%_30%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-transparent to-ink-950/40" />
+          </div>
+
+          <div className="absolute inset-0 lg:hidden" aria-hidden>
+            <Image
+              src="/images/director-wide.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-[58%_22%] opacity-40"
+            />
+            <div className="absolute inset-0 bg-ink-950/70" />
+          </div>
+
+          {/* The portrait is decorative here; the copy carries the meaning */}
+          {imageAlt ? <span className="sr-only">{imageAlt}</span> : null}
         </>
       ) : (
         <Atmosphere grid={false} scan={false} />

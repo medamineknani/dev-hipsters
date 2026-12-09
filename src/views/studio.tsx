@@ -202,7 +202,7 @@ export function ContentStudioView({ locale }: { locale: Locale }) {
         text={t.ctaText}
         primaryLabel={t.ctaPrimary}
         eyebrow={t.ctaEyebrow}
-        image="/images/studio-hero.jpg"
+        visual="none"
       />
 
       <script

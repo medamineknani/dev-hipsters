@@ -125,7 +125,13 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       <PortfolioSection locale={l} />
 
-      <CtaBand locale={l} title={t.ctaTitle} primaryLabel={t.ctaPrimary} image="/images/about.jpg" />
+      <CtaBand
+        locale={l}
+        title={t.ctaTitle}
+        primaryLabel={t.ctaPrimary}
+        visual="director"
+        imageAlt={dictionaries[l].about.directorAlt}
+      />
     </>
   );
 }

@@ -174,6 +174,7 @@ type Dictionary = {
     directorP1: string;
     directorP2: string;
     directorPhotoNote: string;
+    directorAlt: string;
     valuesEyebrow: string;
     valuesTitleA: string;
     valuesTitleB: string;
@@ -711,6 +712,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       directorP2:
         "Il suit personnellement les projets dès la phase de cadrage, arbitre les choix techniques et créatifs, et reste l'interlocuteur direct des clients tout au long de la collaboration.",
       directorPhotoNote: "Portrait à venir",
+      directorAlt:
+        "Portrait de Mohamed Amine Knani, directeur associé de Dev Hipsters, bras croisés sur fond bleu nuit",
       valuesEyebrow: "Ce qui nous distingue",
       valuesTitleA: "Une méthode,",
       valuesTitleB: "pas des promesses.",
@@ -1350,6 +1353,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       directorP2:
         "He personally follows projects from the scoping phase, arbitrates technical and creative choices, and remains the clients' direct contact throughout the collaboration.",
       directorPhotoNote: "Portrait coming soon",
+      directorAlt:
+        "Portrait of Mohamed Amine Knani, managing director of Dev Hipsters, arms crossed against a deep navy background",
       valuesEyebrow: "What sets us apart",
       valuesTitleA: "A method,",
       valuesTitleB: "not promises.",

@@ -10,8 +10,6 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
 import { site, siteCopy } from "@/content/site";
 import { dictionaries } from "@/content/dictionaries";
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { localePath, type Locale } from "@/i18n/config";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -22,6 +20,9 @@ export function meta(locale: Locale) {
     page: "about",
     title: t.metaTitle,
     description: t.metaDescription,
+    // Founder-led share card for the agency page
+    image: "/images/og-director.jpg",
+    imageAlt: t.directorAlt,
   });
 }
 
@@ -42,8 +43,9 @@ export function AboutView({ locale }: { locale: Locale }) {
         title={t.title}
         accent={t.accent}
         intro={t.intro}
-        image="/images/about.jpg"
+        image="/images/director.jpg"
         imageAlt={t.imageAlt}
+        imagePosition="50% 18%"
         meta={t.meta}
       />
 
@@ -98,7 +100,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                     Drop the photograph at /public/images/director.jpg and it renders
                     automatically; the styled fallback stays until the file exists.
                   */}
-                  <DirectorPortrait note={t.directorPhotoNote} alt={t.directorName} />
+                  <DirectorPortrait alt={t.directorName} />
                   <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between border-t border-white/[0.08] bg-ink-950/70 px-4 py-3 backdrop-blur-sm">
                     <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-bone/60">
                       {site.city}, {siteCopy[l].countryName}
@@ -182,7 +184,8 @@ export function AboutView({ locale }: { locale: Locale }) {
         title={t.ctaTitle}
         text={t.ctaText}
         primaryLabel={t.ctaPrimary}
-        image="/images/about.jpg"
+        visual="director"
+        imageAlt={t.directorAlt}
       />
 
       <script
@@ -201,50 +204,18 @@ export function AboutView({ locale }: { locale: Locale }) {
   );
 }
 
-const DIRECTOR_IMAGE = "/images/director.jpg";
-
-/** True once the portrait file exists in /public/images. */
-function directorImageExists() {
-  try {
-    return existsSync(path.join(process.cwd(), "public", DIRECTOR_IMAGE));
-  } catch {
-    return false;
-  }
-}
-
 /**
- * Renders the portrait photo when /public/images/director.jpg exists.
- * Until then, shows a restrained monogram placeholder instead of a broken image.
+ * Portrait of Mohamed Amine Knani. `object-position` keeps the face in the
+ * upper third of the frame at the 4:5 crop used by this block.
  */
-function DirectorPortrait({ note, alt }: { note: string; alt: string }) {
-  if (directorImageExists()) {
-    return (
-      <Image
-        src={DIRECTOR_IMAGE}
-        alt={alt}
-        fill
-        sizes="(max-width: 1024px) 100vw, 45vw"
-        className="object-cover"
-        priority={false}
-      />
-    );
-  }
-
+function DirectorPortrait({ alt }: { alt: string }) {
   return (
-    <>
-      <div className="absolute inset-0 bg-grid-fine opacity-40" aria-hidden />
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(201,250,69,0.16),transparent_65%)]"
-        aria-hidden
-      />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-        <span className="font-display text-[clamp(3.5rem,10vw,6rem)] uppercase leading-none text-transparent [-webkit-text-stroke:1px_rgba(244,242,236,0.22)]">
-          MAK
-        </span>
-        <span className="font-mono text-[0.55rem] uppercase tracking-[0.22em] text-muted">
-          {note}
-        </span>
-      </div>
-    </>
+    <Image
+      src="/images/director.jpg"
+      alt={alt}
+      fill
+      sizes="(max-width: 1024px) 100vw, 45vw"
+      className="object-cover object-[50%_22%]"
+    />
   );
 }

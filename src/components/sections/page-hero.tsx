@@ -20,6 +20,8 @@ type PageHeroProps = {
   intro: string;
   image?: string;
   imageAlt?: string;
+  /** CSS object-position for the hero visual — keeps faces in frame. */
+  imagePosition?: string;
   breadcrumb: { label: string; href?: string }[];
   meta?: { label: string; value: string }[];
   children?: React.ReactNode;
@@ -35,6 +37,7 @@ export function PageHero({
   intro,
   image,
   imageAlt,
+  imagePosition = "50% 50%",
   breadcrumb,
   meta,
   children,
@@ -142,6 +145,7 @@ export function PageHero({
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
+                  style={{ objectPosition: imagePosition }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                 <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-lime/50" aria-hidden />

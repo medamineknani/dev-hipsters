@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Phone, UserRound } from "lucide-react";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { HeroWords, Reveal } from "@/components/ui/reveal";
@@ -24,6 +25,7 @@ export function ContactView({ locale }: { locale: Locale }) {
   const l = locale;
   const t = dictionaries[l].contact;
   const copy = siteCopy[l];
+  const directorAlt = dictionaries[l].about.directorAlt;
 
   const channels = [
     {
@@ -157,6 +159,28 @@ export function ContactView({ locale }: { locale: Locale }) {
                 <h2 className="font-mono text-[0.58rem] uppercase tracking-[0.22em] text-muted">
                   {t.stickyTitle}
                 </h2>
+
+                {/* Direct line to the managing director */}
+                <div className="mt-5 flex items-center gap-4 border-b border-white/[0.08] pb-5">
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden border border-white/10 bg-ink-900">
+                    <Image
+                      src="/images/director.jpg"
+                      alt={directorAlt}
+                      fill
+                      sizes="64px"
+                      className="object-cover object-[50%_18%]"
+                    />
+                  </span>
+                  <span>
+                    <span className="block font-display text-[0.9rem] uppercase tracking-[0.02em] text-bone">
+                      {dictionaries[l].about.directorName}
+                    </span>
+                    <span className="mt-1 block font-mono text-[0.55rem] uppercase tracking-[0.16em] text-lime">
+                      {dictionaries[l].about.directorRole}
+                    </span>
+                  </span>
+                </div>
+
                 <dl className="mt-5 flex flex-col gap-5">
                   <div className="flex gap-3">
                     <UserRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lime/70" aria-hidden />
