@@ -2,7 +2,6 @@ import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FeatureList } from "@/components/sections/feature-list";
 import { SplitStatement } from "@/components/sections/split-statement";
-import { ApproachSection } from "@/components/sections/approach-section";
 import { TechStrip } from "@/components/sections/tech-strip";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Reveal } from "@/components/ui/reveal";
@@ -119,9 +118,14 @@ export function WebDevelopmentView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <ApproachSection locale={l} compact />
-
-      <CtaBand locale={l} title={t.ctaTitle} text={t.ctaText} primaryLabel={t.ctaPrimary} />
+      <CtaBand
+        locale={l}
+        title={t.ctaTitle}
+        text={t.ctaText}
+        primaryLabel={t.ctaPrimary}
+        visual="image"
+        image="/images/svc-web.jpg"
+      />
 
       <script
         type="application/ld+json"

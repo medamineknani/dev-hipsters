@@ -20,13 +20,6 @@ type ServicesCopy = {
   divisions: ServiceDivision[];
   approach: { index: string; title: string; text: string }[];
   values: { title: string; text: string }[];
-  portfolio: {
-    title: string;
-    category: string;
-    description: string;
-    image: string | null;
-    year: string;
-  }[];
   serviceOptions: string[];
   budgetOptions: string[];
 };
@@ -173,36 +166,6 @@ export const servicesCopy: Record<Locale, ServicesCopy> = {
       {
         title: "Technique & exécution créative",
         text: "Une exigence d'ingénieur, un œil de studio. La rigueur au service de l'esthétique.",
-      },
-    ],
-    portfolio: [
-      {
-        title: "Projet à venir",
-        category: "Sites corporate",
-        description: "Emplacement réservé pour une réalisation web.",
-        image: null,
-        year: "—",
-      },
-      {
-        title: "Projet à venir",
-        category: "E-commerce",
-        description: "Emplacement réservé pour une boutique en ligne.",
-        image: null,
-        year: "—",
-      },
-      {
-        title: "Projet à venir",
-        category: "Transformation digitale",
-        description: "Emplacement réservé pour une plateforme métier.",
-        image: null,
-        year: "—",
-      },
-      {
-        title: "Projet à venir",
-        category: "Production vidéo",
-        description: "Emplacement réservé pour un film de marque.",
-        image: null,
-        year: "—",
       },
     ],
     serviceOptions: [
@@ -366,36 +329,6 @@ export const servicesCopy: Record<Locale, ServicesCopy> = {
       {
         title: "Technical & creative execution",
         text: "An engineer's rigour, a studio's eye. Precision in the service of aesthetics.",
-      },
-    ],
-    portfolio: [
-      {
-        title: "Upcoming project",
-        category: "Corporate websites",
-        description: "Placeholder for a web project.",
-        image: null,
-        year: "—",
-      },
-      {
-        title: "Upcoming project",
-        category: "E-commerce",
-        description: "Placeholder for an online store.",
-        image: null,
-        year: "—",
-      },
-      {
-        title: "Upcoming project",
-        category: "Digital transformation",
-        description: "Placeholder for a business platform.",
-        image: null,
-        year: "—",
-      },
-      {
-        title: "Upcoming project",
-        category: "Video production",
-        description: "Placeholder for a brand film.",
-        image: null,
-        year: "—",
       },
     ],
     serviceOptions: [

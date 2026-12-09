@@ -43,9 +43,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         title={t.title}
         accent={t.accent}
         intro={t.intro}
-        image="/images/director.jpg"
-        imageAlt={t.imageAlt}
-        imagePosition="50% 18%"
+        visual="brand"
         meta={t.meta}
       />
 
@@ -95,20 +93,8 @@ export function AboutView({ locale }: { locale: Locale }) {
             <Reveal>
               <div className="relative">
                 <div className="relative aspect-[4/5] overflow-hidden border border-white/[0.08] bg-ink-900">
-                  {/*
-                    Portrait of Mohamed Amine Knani.
-                    Drop the photograph at /public/images/director.jpg and it renders
-                    automatically; the styled fallback stays until the file exists.
-                  */}
+                  {/* Portrait — the agency page shows it exactly once, here. */}
                   <DirectorPortrait alt={t.directorName} />
-                  <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between border-t border-white/[0.08] bg-ink-950/70 px-4 py-3 backdrop-blur-sm">
-                    <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-bone/60">
-                      {site.city}, {siteCopy[l].countryName}
-                    </span>
-                    <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-lime">
-                      {t.directorEyebrow}
-                    </span>
-                  </div>
                 </div>
               </div>
             </Reveal>
@@ -184,8 +170,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         title={t.ctaTitle}
         text={t.ctaText}
         primaryLabel={t.ctaPrimary}
-        visual="director"
-        imageAlt={t.directorAlt}
+        visual="none"
       />
 
       <script

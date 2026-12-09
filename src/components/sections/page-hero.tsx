@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Atmosphere } from "@/components/ui/atmosphere";
+import { Emblem, Wordmark } from "@/components/brand/logo";
 import { HeroWords } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
 import { localeA11y, defaultLocale, type Locale } from "@/i18n/config";
@@ -20,6 +21,11 @@ type PageHeroProps = {
   intro: string;
   image?: string;
   imageAlt?: string;
+  /**
+   * Renders the brand lockup in the visual slot instead of a photograph —
+   * used where a portrait would be misleading (the agency overview).
+   */
+  visual?: "image" | "brand";
   /** CSS object-position for the hero visual — keeps faces in frame. */
   imagePosition?: string;
   breadcrumb: { label: string; href?: string }[];
@@ -37,6 +43,7 @@ export function PageHero({
   intro,
   image,
   imageAlt,
+  visual = "image",
   imagePosition = "50% 50%",
   breadcrumb,
   meta,
@@ -44,9 +51,16 @@ export function PageHero({
   compact = false,
 }: PageHeroProps) {
   const reduce = useReducedMotion();
+  const hasVisual = Boolean(image) || visual === "brand";
 
   return (
-    <section className="relative overflow-hidden bg-ink pb-0 pt-[6.5rem] md:pt-32">
+    <section
+      className={cn(
+        "relative overflow-hidden bg-ink pt-[6.5rem] md:pt-32",
+        // A full-bleed hero without a visual column needs its own bottom rhythm
+        hasVisual ? "pb-0" : compact ? "pb-14 md:pb-20" : "pb-section",
+      )}
+    >
       <Atmosphere grid={false} />
 
       <div className="shell relative">
@@ -130,26 +144,47 @@ export function PageHero({
             )}
           </div>
 
-          {image && (
+          {hasVisual && (
             <motion.div
               initial={reduce ? false : { opacity: 0, scale: 1.03 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.3, delay: 0.2, ease: EASE }}
               className="relative"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-ink-800 lg:aspect-[4/5]">
-                <Image
-                  src={image}
-                  alt={imageAlt ?? ""}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                  style={{ objectPosition: imagePosition }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-                <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-lime/50" aria-hidden />
-                <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-lime/50" aria-hidden />
+              <div className="relative aspect-[4/3] overflow-hidden border border-white/[0.08] bg-ink-900 lg:aspect-[4/5]">
+                {visual === "brand" ? (
+                  <>
+                    <div
+                      className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(201,250,69,0.16),transparent_62%)]"
+                      aria-hidden
+                    />
+                    <div className="absolute inset-0 bg-grid-fine opacity-[0.35]" aria-hidden />
+                    {/* Brand plate: emblem above the wordmark, generously scaled */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-10">
+                      <Emblem className="h-[42%] w-auto text-bone/90 drop-shadow-[0_0_60px_rgba(201,250,69,0.18)]" />
+                      <Wordmark className="w-[74%] text-bone" />
+                    </div>
+                    <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-lime/40" aria-hidden />
+                    <span className="absolute right-3 top-3 h-4 w-4 border-r border-t border-lime/40" aria-hidden />
+                    <span className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-lime/40" aria-hidden />
+                    <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-lime/40" aria-hidden />
+                  </>
+                ) : (
+                  <>
+                    <Image
+                      src={image!}
+                      alt={imageAlt ?? ""}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                      style={{ objectPosition: imagePosition }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+                    <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-lime/50" aria-hidden />
+                    <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-lime/50" aria-hidden />
+                  </>
+                )}
               </div>
             </motion.div>
           )}

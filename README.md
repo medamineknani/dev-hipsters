@@ -225,18 +225,22 @@ Placer Nginx en reverse proxy avec HTTPS, et un gestionnaire de processus
 | Élément | Emplacement |
 | --- | --- |
 | Liens réseaux sociaux | `socials` dans `src/content/site.ts` |
-| Réalisations / portfolio | `portfolio` dans `src/content/services.ts` |
 | Photographies définitives (studio, réalisations) | `public/images/` (mêmes noms de fichiers) |
 
 ### Portrait du dirigeant
 
-Le portrait de Mohamed Amine Knani est intégré et décliné en trois recadrages :
+Le portrait de Mohamed Amine Knani apparaît **une seule fois par page** : dans le bloc
+« Direction » de la page Agence (sans légende), dans le bandeau de l'accueil et en vignette
+sur la page Contact. Il est décliné en trois recadrages :
 
 | Fichier | Usage |
 | --- | --- |
 | `public/images/director.jpg` | Page Agence (bloc direction, 4:5) et carte contact |
-| `public/images/director-wide.jpg` | Bandeau CTA de l'accueil et de la page Agence (format large) |
+| `public/images/director-wide.jpg` | Bandeau CTA de l'accueil (format large) |
 | `public/images/og-director.jpg` | Carte de partage de la page Agence |
+
+La page Agence n'affiche pas la photo dans son hero : celui-ci porte la plaque de marque
+(emblème + mot-symbole), pour ne pas montrer deux fois le même portrait.
 
 Remplacer la photo d'origine se fait dans `/tmp` puis via `sharp`, ou plus simplement en
 réécrivant ces trois fichiers aux mêmes dimensions. La couleur de fond (bleu nuit) a été

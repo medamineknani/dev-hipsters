@@ -202,7 +202,8 @@ export function ContentStudioView({ locale }: { locale: Locale }) {
         text={t.ctaText}
         primaryLabel={t.ctaPrimary}
         eyebrow={t.ctaEyebrow}
-        visual="none"
+        visual="image"
+        image="/images/svc-studio.jpg"
       />
 
       <script

@@ -3,7 +3,6 @@ import { DivisionBlock } from "@/components/sections/division-block";
 import { ApproachSection } from "@/components/sections/approach-section";
 import { ValuesGrid } from "@/components/sections/values-grid";
 import { StudioTeaser } from "@/components/sections/studio-teaser";
-import { PortfolioSection } from "@/components/sections/portfolio-section";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Marquee } from "@/components/ui/atmosphere";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -122,8 +121,6 @@ export function HomeView({ locale }: { locale: Locale }) {
       <ApproachSection locale={l} />
 
       <StudioTeaser locale={l} />
-
-      <PortfolioSection locale={l} />
 
       <CtaBand
         locale={l}

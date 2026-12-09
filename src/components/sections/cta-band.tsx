@@ -15,10 +15,13 @@ type CtaBandProps = {
   text?: string;
   primaryLabel?: string;
   /**
-   * "director" uses Mohamed Amine Knani's portrait, composed so the copy sits
-   * over the quiet part of the frame. "none" renders the atmosphere only.
+   * Visual treatment of the band.
+   * - "director": Mohamed Amine Knani's portrait, kept to the right column.
+   * - "image":    a section photograph, heavily scrimmed behind the copy.
+   * - "none":     atmosphere only.
    */
-  visual?: "director" | "none";
+  visual?: "director" | "image" | "none";
+  image?: string;
   imageAlt?: string;
 };
 
@@ -38,6 +41,7 @@ export function CtaBand({
   text,
   primaryLabel,
   visual = "none",
+  image,
   imageAlt,
 }: CtaBandProps) {
   const t = siteCopy[locale];
@@ -78,6 +82,20 @@ export function CtaBand({
 
           {/* The portrait is decorative here; the copy carries the meaning */}
           {imageAlt ? <span className="sr-only">{imageAlt}</span> : null}
+        </>
+      ) : visual === "image" && image ? (
+        <>
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.28]"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/85 to-ink-950"
+            aria-hidden
+          />
         </>
       ) : (
         <Atmosphere grid={false} scan={false} />

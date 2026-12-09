@@ -115,6 +115,8 @@ export function DigitalMarketingView({ locale }: { locale: Locale }) {
         text={t.ctaText}
         primaryLabel={t.ctaPrimary}
         eyebrow={t.ctaEyebrow}
+        visual="image"
+        image="/images/svc-marketing.jpg"
       />
 
       <script

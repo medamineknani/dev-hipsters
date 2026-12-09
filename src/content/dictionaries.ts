@@ -30,12 +30,6 @@ type Dictionary = {
     approachTitleB: string;
     approachIntro: string;
     approachOutro: string;
-    portfolioEyebrow: string;
-    portfolioTitleA: string;
-    portfolioTitleB: string;
-    portfolioIntro: string;
-    portfolioHint: string;
-    portfolioPlaceholder: string;
     ctaTitle: string[];
     ctaPrimary: string;
     ctaSource: string;
@@ -322,13 +316,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "Un cadre de travail clair, du premier échange au suivi après livraison. À chaque étape, vous savez où nous en sommes et ce que vous obtenez.",
       approachOutro:
         "Vous avez un projet mais pas encore de brief ? C'est normal. C'est précisément là que notre méthode commence.",
-      portfolioEyebrow: "Réalisations",
-      portfolioTitleA: "Le travail parle.",
-      portfolioTitleB: "Le reste est décoratif.",
-      portfolioIntro:
-        "Nos études de cas sont en cours de publication. Cette sélection est mise à jour au fil des projets livrés — revenez bientôt, ou demandez-nous une présentation directe.",
-      portfolioHint: "Structure prête à être alimentée depuis",
-      portfolioPlaceholder: "Emplacement disponible",
       ctaTitle: ["LET'S BUILD", "SOMETHING GREAT", "TOGETHER."],
       ctaPrimary: "Démarrer un projet",
       ctaSource: "Prochaine étape",
@@ -963,13 +950,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "A clear working framework, from the first conversation to post-delivery follow-up. At every stage you know where we stand and what you're getting.",
       approachOutro:
         "You have a project but no brief yet? That's normal — it's exactly where our method starts.",
-      portfolioEyebrow: "Selected work",
-      portfolioTitleA: "The work speaks.",
-      portfolioTitleB: "The rest is decoration.",
-      portfolioIntro:
-        "Our case studies are being published progressively. This selection grows with each delivered project — check back soon, or ask us for a direct presentation.",
-      portfolioHint: "Structure ready to be populated from",
-      portfolioPlaceholder: "Slot available",
       ctaTitle: ["LET'S BUILD", "SOMETHING GREAT", "TOGETHER."],
       ctaPrimary: "Start a project",
       ctaSource: "Next step",
