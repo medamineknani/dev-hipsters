@@ -1,11 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { divisions } from "@/content/services";
+import { Emblem } from "@/components/brand/logo";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { HeroWords } from "@/components/ui/reveal";
 import { defaultWhatsappMessage, whatsappUrl } from "@/content/site";
@@ -140,37 +140,38 @@ export function HomeHero() {
             </motion.div>
           </div>
 
-          {/* Visual composition */}
+          {/* Emblem — the brand mark, front and centre */}
           <motion.div
             style={{ y: imageY, opacity: fade }}
-            initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+            initial={reduce ? false : { opacity: 0, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, delay: 0.25, ease: EASE }}
+            transition={{ duration: 1.6, delay: 0.2, ease: EASE }}
             className="relative hidden lg:block"
           >
-            <div className="relative aspect-[3/4] overflow-hidden bg-ink-800">
-              <Image
-                src="/images/hero.jpg"
-                alt="Sculpture facettée noire éclairée d'une lumière verte acide — identité visuelle Dev Hipsters"
-                fill
-                priority
-                sizes="(max-width: 1024px) 0px, 33vw"
-                className="object-cover"
+            <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border border-white/[0.07] bg-ink-900/40">
+              <div
+                className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(201,250,69,0.16),transparent_62%)]"
+                aria-hidden
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-70" />
+              <div className="absolute inset-0 bg-grid-fine opacity-[0.35]" aria-hidden />
+
+              <Emblem
+                className="relative z-10 h-[74%] w-auto text-bone/90 drop-shadow-[0_0_60px_rgba(201,250,69,0.18)]"
+                title="Emblème Dev Hipsters"
+              />
 
               {/* Technical corner marks */}
-              <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-lime/50" aria-hidden />
-              <span className="absolute right-3 top-3 h-4 w-4 border-r border-t border-lime/50" aria-hidden />
-              <span className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-lime/50" aria-hidden />
-              <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-lime/50" aria-hidden />
+              <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-lime/40" aria-hidden />
+              <span className="absolute right-3 top-3 h-4 w-4 border-r border-t border-lime/40" aria-hidden />
+              <span className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-lime/40" aria-hidden />
+              <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-lime/40" aria-hidden />
 
               <div className="absolute inset-x-3 bottom-3 flex items-center justify-between bg-ink-950/70 px-3 py-2 backdrop-blur-sm">
                 <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-bone/60">
-                  Est. Sousse
+                  Sousse — Tunisie
                 </span>
                 <span className="font-mono text-[0.55rem] tracking-[0.2em] text-lime">
-                  35.83° N / 10.64° E
+                  {"{ / }"}
                 </span>
               </div>
             </div>

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
+import { Logo, Wordmark } from "@/components/brand/logo";
 import { navigation, site, socials, legalLinks, whatsappUrl, defaultWhatsappMessage } from "@/content/site";
 import { divisions } from "@/content/services";
 
@@ -18,8 +18,8 @@ export function Footer() {
         {/* Top row */}
         <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:gap-8">
           <div className="max-w-xs">
-            <Link href="/" aria-label="Dev Hipsters — accueil">
-              <Logo />
+            <Link href="/" aria-label="Dev Hipsters — accueil" className="inline-block">
+              <Logo size="sm" />
             </Link>
             <p className="mt-6 text-[0.9rem] leading-relaxed text-bone-dim/65">
               {site.shortDescription}
@@ -122,9 +122,7 @@ export function Footer() {
       {/* Oversized wordmark */}
       <div className="overflow-hidden border-t border-white/[0.05]" aria-hidden>
         <div className="shell">
-          <span className="block select-none whitespace-nowrap py-2 text-[clamp(3rem,17vw,14rem)] font-display font-medium uppercase leading-[0.78] tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgba(244,242,236,0.10)]">
-            Dev Hipsters
-          </span>
+          <Wordmark className="w-full py-6 text-bone opacity-[0.08]" />
         </div>
       </div>
     </footer>
